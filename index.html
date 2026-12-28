@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusMate - College Student Dashboard</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- External Libraries -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="js/tailwind-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen antialiased transition-colors duration-200">
+
+<div class="flex min-h-screen">
+
+    <!-- Desktop Sidebar -->
+    <aside id="sidebar"
+        class="hidden lg:flex flex-col w-64 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 sticky top-0 h-screen">
+
+        <div class="flex items-center gap-3 px-6 h-16 border-b border-slate-200 dark:border-slate-800">
+
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-violet-600 flex items-center justify-center text-white shadow-sm">
+                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+            </div>
+
+            <div class="leading-tight">
+                <div class="font-bold text-base tracking-tight">
+                    CampusMate
+                </div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">
+                    Student Dashboard
+                </div>
+            </div>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <nav id="desktop-nav"
+            class="flex-1 p-3 space-y-1 overflow-y-auto">
+        </nav>
+
+        <!-- Student Profile -->
+        <div class="p-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
+
+            <div class="flex items-center gap-3 px-2 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+
+                <div id="sidebar-avatar"
+                    class="w-9 h-9 rounded-full bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300 font-semibold text-sm flex items-center justify-center shrink-0">
+                    AS
+                </div>
+
+                <div class="min-w-0 flex-1">
+                    <div id="sidebar-name"
+                        class="text-sm font-semibold truncate">
+                        Aarav Sharma
+                    </div>
+
+                    <div id="sidebar-meta"
+                        class="text-xs text-slate-500 dark:text-slate-400 truncate">
+                        B.Tech CSE • Sem 5
+                    </div>
+                </div>
+
+                <button onclick="openSettingsModal()"
+                    title="Profile & Data Settings"
+                    class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition">
+                    <i data-lucide="settings" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+
+                <button onclick="toggleTheme()"
+                    class="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+
+                    <i data-lucide="moon" class="w-3.5 h-3.5 dark:hidden"></i>
+                    <i data-lucide="sun" class="w-3.5 h-3.5 hidden dark:inline"></i>
+
+                    <span id="theme-label">Dark Mode</span>
+                </button>
+
+                <button onclick="openSettingsModal()"
+                    class="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <span>Export</span>
+                </button>
+
+            </div>
+        </div>
+    </aside>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-drawer-overlay"
+        onclick="toggleMobileMenu(false)"
+        class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden lg:hidden">
+    </div>
+
+    <!-- Mobile Sidebar -->
+    <aside id="mobile-drawer"
+        class="fixed top-0 left-0 bottom-0 w-72 max-w-[85vw] bg-white dark:bg-slate-900 z-50 transform -translate-x-full transition-transform duration-200 flex flex-col lg:hidden border-r border-slate-200 dark:border-slate-800">
+
+        <div class="flex items-center justify-between px-5 h-16 border-b border-slate-200 dark:border-slate-800">
+
+            <div class="flex items-center gap-2.5">
+
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-violet-600 flex items-center justify-center text-white">
+                    <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                </div>
+
+                <span class="font-bold text-base">CampusMate</span>
+            </div>
+
+            <button onclick="toggleMobileMenu(false)"
+                aria-label="Close menu"
+                class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <nav id="mobile-nav"
+            class="flex-1 p-3 space-y-1 overflow-y-auto">
+        </nav>
+
+        <div class="p-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
+
+            <button onclick="toggleTheme()"
+                class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">
+
+                <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+                <i data-lucide="sun" class="w-4 h-4 hidden dark:inline"></i>
+
+                <span class="theme-label-mobile">Dark Mode</span>
+            </button>
+
+            <button onclick="toggleMobileMenu(false); openSettingsModal();"
+                class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">
+
+                <i data-lucide="settings" class="w-4 h-4"></i>
+                <span>Settings & Export</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Dashboard -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+        <!-- Header -->
+        <header class="sticky top-0 z-30 h-16 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 flex items-center justify-between gap-3">
+
+            <div class="flex items-center gap-3 min-w-0">
+
+                <button onclick="toggleMobileMenu(true)"
+                    aria-label="Open menu"
+                    class="lg:hidden p-2 -ml-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0">
+
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+
+                <div class="min-w-0">
+
+                    <h1 id="page-title"
+                        class="text-lg font-bold tracking-tight truncate">
+                        Dashboard
+                    </h1>
+
+                    <p id="page-subtitle"
+                        class="text-xs text-slate-500 dark:text-slate-400 truncate hidden sm:block">
+                        Welcome back to your academic workspace
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+
+                <!-- Active Study Timer -->
+                <span id="header-timer-pill"
+                    onclick="switchTab('timer')"
+                    class="hidden items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 cursor-pointer border border-brand-200 dark:border-brand-800">
+
+                    <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+
+                    <span id="header-timer-text">25:00</span>
+                </span>
+
+                <button onclick="toggleTheme()"
+                    title="Toggle Theme"
+                    class="lg:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+
+                    <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:inline"></i>
+                </button>
+
+                <button onclick="openSettingsModal()"
+                    title="Settings & Data"
+                    class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300">
+
+                    <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dynamic Page Content -->
+        <main id="main-content"
+            class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto pb-20 lg:pb-8">
+        </main>
+
+    </div>
+</div>
+
+<!-- Mobile Bottom Navigation -->
+<nav id="mobile-bottom-nav"
+    class="lg:hidden fixed bottom-0 left-0 right-0 z-30 h-16 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 grid grid-cols-5 px-1">
+</nav>
+
+<!-- Toast Notifications -->
+<div id="toast-container"
+    class="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-50 space-y-2 pointer-events-none">
+</div>
+
+<!-- Shared JavaScript Files -->
+<script src="js/core/constants.js"></script>
+<script src="js/core/dates.js"></script>
+<script src="js/core/storage.js"></script>
+<script src="js/core/attendance-math.js"></script>
+<script src="js/core/ui.js"></script>
+<script src="js/core/navigation.js"></script>
+
+<!-- Dashboard Features -->
+<script src="js/features/dashboard.js"></script>
+<script src="js/features/attendance.js"></script>
+<script src="js/features/bunk-calculator.js"></script>
+<script src="js/features/timetable.js"></script>
+<script src="js/features/assignment.js"></script>
+<script src="js/features/stud-timer.js"></script>
+<script src="js/features/analytics.js"></script>
+<script src="js/features/settings.js"></script>
+
+<!-- Start Application -->
+<script src="js/app.js"></script>
+
+</body>
+</html>
