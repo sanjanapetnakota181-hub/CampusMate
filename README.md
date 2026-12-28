@@ -57,6 +57,18 @@ I wanted to create something useful for students, not just another basic website
 
 It is also a way for me to practice JavaScript, work with different web technologies and improve my skills by building a complete project.
 
+## Screenshots
+
+### Dashboard
+![CampusMate Dashboard](screenshots/dashboard.png)
+
+### Attendance Tracker
+![Attendance](screenshots/Attendance.png)
+
+### Timetable
+![Timetable](screenshots/timetable.png)
+
+
 ## Author
 
 **Sanjana Petnakota**
