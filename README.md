@@ -60,13 +60,13 @@ It is also a way for me to practice JavaScript, work with different web technolo
 ## Screenshots
 
 ### Dashboard
-![CampusMate Dashboard](screenshots/dashboard.png)
+![CampusMate Dashboard](Screenshots/dashboard.png)
 
 ### Attendance Tracker
-![Attendance](screenshots/Attendance.png)
+![Attendance](Screenshots/Attendance.png)
 
 ### Timetable
-![Timetable](screenshots/timetable.png)
+![Timetable](Screenshots/timetable.png)
 
 
 ## Author
