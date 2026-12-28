@@ -27,42 +27,6 @@ I used the following technologies to build this project:
 - Lucide Icons
 - Browser Local Storage
 
-## Project Structure
-
-```text
-CampusMate/
-│
-├── index.html
-├── README.md
-├── css/
-│   └── style.css
-│
-├── js/
-│   ├── app.js
-│   ├── core/
-│   │   ├── attendance-math.js
-│   │   ├── constants.js
-│   │   ├── dates.js
-│   │   ├── navigation.js
-│   │   ├── storage.js
-│   │   └── ui.js
-│   │
-│   ├── features/
-│   │   ├── analytics.js
-│   │   ├── assignment.js
-│   │   ├── attendance.js
-│   │   ├── bunk-calculator.js
-│   │   ├── dashboard.js
-│   │   ├── settings.js
-│   │   ├── stud-timer.js
-│   │   └── timetable.js
-│   │
-│   └── tailwind-config.js
-│
-└── .vscode/
-    └── launch.json
-```
-
 ## Running the Project
 
 You don't need to install any special software to try CampusMate.
@@ -82,6 +46,10 @@ git clone https://github.com/sanjanapetnakota181-hub/CampusMate.git
 The application uses browser Local Storage to save information such as attendance, assignments, timetable details and study sessions.
 
 This means the data stays in the browser instead of being stored on an external server.
+
+## AI Usage
+
+AI was used minimally for occasional guidance and debugging. Most of the development was done independently.
 
 ## Why I Built This
 
