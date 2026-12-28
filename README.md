@@ -60,7 +60,7 @@ It is also a way for me to practice JavaScript, work with different web technolo
 ## Screenshots
 
 ### Dashboard
-![CampusMate Dashboard](Screenshots/dashboard.png)
+![CampusMate Dashboard](Screenshots/Dashboard.png)
 
 ### Attendance Tracker
 ![Attendance](Screenshots/Attendance.png)
